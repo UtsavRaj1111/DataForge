@@ -1,0 +1,74 @@
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+/* Layout */
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: #020617;
+  padding: 20px;
+  border-right: 1px solid #1e293b;
+}
+
+.sidebar h2 {
+  color: #38bdf8;
+}
+
+.sidebar p {
+  margin: 10px 0;
+  cursor: pointer;
+  color: #94a3b8;
+}
+
+.sidebar p:hover {
+  color: white;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topbar */
+.topbar {
+  padding: 15px;
+  border-bottom: 1px solid #1e293b;
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons */
+button {
+  background: #2563eb;
+  border: none;
+  padding: 8px 14px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+/* Upload */
+.upload {
+  padding: 10px;
+}
+
+/* Table container */
+.table-container {
+  flex: 1;
+  padding: 10px;
+}
