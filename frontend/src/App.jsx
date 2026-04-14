@@ -1,5 +1,5 @@
-import Dashboard from "./pages/Dashboard";
+import DataWorkspace from "./pages/DataWorkspace";
 
 export default function App() {
-  return <Dashboard />;
+  return <DataWorkspace />;
 }

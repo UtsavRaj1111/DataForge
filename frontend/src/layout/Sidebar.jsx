@@ -1,10 +1,12 @@
 export default function Sidebar() {
   return (
     <div className="sidebar">
-      <h2>DataForge</h2>
-      <p>📊 Dashboard</p>
-      <p>📁 Data</p>
-      <p>⚙️ Settings</p>
+      <div className="logo" style={{ color: "var(--primary)", fontSize: "24px" }}>
+        ⌘
+      </div>
+      <div className="nav-item active" title="Workspace">📊</div>
+      <div className="nav-item" title="Data Store">📁</div>
+      <div className="nav-item" title="Settings">⚙️</div>
     </div>
   );
 }
