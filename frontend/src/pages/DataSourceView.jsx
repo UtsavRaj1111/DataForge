@@ -155,19 +155,6 @@ export default function DataSourceView({ data, datasetId }) {
           </div>
         </div>
       </div>
-      
-      {/* Bottom Status Bar */}
-      <div className="ds-status-bar">
-        <div className="ds-status-tab active">🛢️ Data Source</div>
-        <div className="ds-status-tab">📊 Sheet 1</div>
-        <div className="ds-status-tab">📖 Story 1</div>
-        <div className="ds-status-tab">📈 Dashboard 1</div>
-        <div className="ds-status-controls">
-          <span title="New Worksheet">➕</span>
-          <span title="New Dashboard">⊞</span>
-          <span title="New Story">📖</span>
-        </div>
-      </div>
     </div>
   );
 }

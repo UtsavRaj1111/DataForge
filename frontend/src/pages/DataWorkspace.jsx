@@ -2,136 +2,103 @@ import { useState, useEffect } from "react";
 import Topbar from "../layout/Topbar";
 import Sidebar from "../layout/Sidebar";
 import UploadCard from "../components/Upload/UploadCard";
-import UploadTable from "../components/Tables/UploadTable";
-import ChartBuilder from "../components/Charts/ChartBuilder";
-import ChartGrid from "../components/Charts/ChartGrid";
-import DataPanel from "../components/DataPanel/DataPanel";
-import StoryView from "../components/StoryView";
 import DataSourceView from "./DataSourceView";
-import API from "../services/api";
+import SheetView from "./SheetView";
+import DashboardView from "./DashboardView";
 
 export default function DataWorkspace() {
   const [data, setData] = useState([]);
   const [datasetId, setDatasetId] = useState(null);
+  
+  // Views: 'upload', 'datasource', 'sheet', 'dashboard'
   const [activeView, setActiveView] = useState("upload");
 
-  // Sheets management
-  const [sheets, setSheets] = useState([{ id: 1, name: "Sheet 1", charts: [] }]);
-  const [activeSheetId, setActiveSheetId] = useState(1);
-  const [storyMode, setStoryMode] = useState(false);
-
-  const activeSheet = sheets.find(s => s.id === activeSheetId);
-
   useEffect(() => {
-    if (datasetId) {
+    if (datasetId && activeView === "upload") {
       setActiveView("datasource");
     }
-  }, [datasetId]);
+  }, [datasetId, activeView]);
 
-  const addChartToActiveSheet = (chart) => {
-    setSheets(sheets.map(s => {
-      if (s.id === activeSheetId) {
-        return { ...s, charts: [...s.charts, chart] };
-      }
-      return s;
-    }));
+  const renderActiveView = () => {
+    if (activeView === "upload") {
+      return (
+        <div className="app">
+          <Sidebar />
+          <div className="main-content">
+            <Topbar sheets={[]} storyMode={false} />
+            <div className="workspace-layout">
+              <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", width: "100%", background: "var(--bg-color)" }}>
+                <UploadCard setData={setData} setDatasetId={setDatasetId} />
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (activeView === "datasource") {
+      return <DataSourceView data={data} datasetId={datasetId} />;
+    }
+
+    if (activeView === "sheet") {
+      return <SheetView data={data} datasetId={datasetId} />;
+    }
+
+    if (activeView === "dashboard") {
+      return <DashboardView data={data} datasetId={datasetId} />;
+    }
+
+    return null;
   };
-
-  const updateActiveSheetCharts = (newCharts) => {
-    setSheets(sheets.map(s => {
-      if (s.id === activeSheetId) {
-        return { ...s, charts: newCharts };
-      }
-      return s;
-    }));
-  };
-
-  const addSheet = () => {
-    const newId = sheets.length > 0 ? Math.max(...sheets.map(s => s.id)) + 1 : 1;
-    setSheets([...sheets, { id: newId, name: `Sheet ${newId}`, charts: [] }]);
-    setActiveSheetId(newId);
-  };
-
-  const columns = data.length > 0 ? Object.keys(data[0]) : [];
-
-  if (activeView === "datasource") {
-    return <DataSourceView data={data} datasetId={datasetId} onGoToWorkspace={() => setActiveView("workspace")} />;
-  }
 
   return (
-    <div className="app">
-      <Sidebar />
-
-      <div className="main-content">
-        <Topbar sheets={sheets} storyMode={storyMode} setStoryMode={setStoryMode} />
-
-        <div className="workspace-layout">
-          
-          {storyMode ? (
-            <StoryView sheets={sheets} />
-          ) : (
-            <>
-              {/* LEFT PANEL */}
-              <DataPanel columns={columns} />
-
-              {/* CENTER PANEL */}
-              <div className="center-workspace">
-                
-                {/* Sheets Navigator */}
-                {data.length > 0 && (
-                  <div className="sheet-tabs">
-                    {sheets.map(sheet => (
-                      <div 
-                        key={sheet.id}
-                        className={`sheet-tab ${sheet.id === activeSheetId ? 'active' : ''}`}
-                        onClick={() => setActiveSheetId(sheet.id)}
-                      >
-                        {sheet.name}
-                      </div>
-                    ))}
-                    <div className="sheet-tab" onClick={addSheet} style={{ color: "var(--primary)", fontWeight: "bold" }}>
-                      + New Sheet
-                    </div>
-                  </div>
-                )}
-
-                {activeView === "upload" ? (
-                  <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", width: "100%" }}>
-                    <UploadCard setData={setData} setDatasetId={setDatasetId} />
-                  </div>
-                ) : (
-                  <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-                    
-                    {/* Active Sheet Charts */}
-                    <div style={{ flex: 1, marginBottom: "30px" }}>
-                       {activeSheet.charts.length === 0 ? (
-                         <div style={{ height: "200px", border: "1px dashed var(--border-color)", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-muted)", fontSize: "14px", background: "var(--card-bg)" }}>
-                           Drag fields into the Chart Builder (Right) to create visualizations for {activeSheet.name}.
-                         </div>
-                       ) : (
-                         <ChartGrid 
-                            charts={activeSheet.charts} 
-                            setCharts={updateActiveSheetCharts} 
-                          />
-                       )}
-                    </div>
-
-                    {/* Data Preview Table */}
-                    <div style={{ marginTop: "auto" }}>
-                      <div style={{ fontSize: "14px", fontWeight: "600", marginBottom: "10px" }}>Dataset Preview</div>
-                      <UploadTable data={data} />
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* RIGHT PANEL */}
-              <ChartBuilder datasetId={datasetId} addChart={addChartToActiveSheet} />
-            </>
-          )}
-
-        </div>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', width: '100vw', overflow: 'hidden' }}>
+      
+      {/* Main Container for the View */}
+      <div style={{ flex: 1, overflow: 'hidden', display: 'flex' }}>
+        {renderActiveView()}
       </div>
+
+      {/* Global Bottom Status Bar only when dataset is active */}
+      {datasetId && activeView !== "upload" && (
+        <div style={{
+          height: '32px',
+          backgroundColor: '#f3f4f6',
+          borderTop: '1px solid #d1d5db',
+          display: 'flex',
+          alignItems: 'center',
+          fontSize: '12px',
+          color: '#4b5563',
+          zIndex: 1000
+        }}>
+          <div 
+            className={`ds-nav-tab ${activeView === 'datasource' ? 'active' : ''}`}
+            onClick={() => setActiveView('datasource')}
+            style={{ padding: '0 16px', height: '100%', display: 'flex', alignItems: 'center', borderRight: '1px solid #d1d5db', cursor: 'pointer', backgroundColor: activeView === 'datasource' ? '#ffffff' : 'transparent', fontWeight: activeView === 'datasource' ? '500' : 'normal', color: activeView === 'datasource' ? '#111827' : 'inherit' }}
+          >
+            🛢️ Data Source
+          </div>
+          <div 
+            className={`ds-nav-tab ${activeView === 'sheet' ? 'active' : ''}`}
+            onClick={() => setActiveView('sheet')}
+            style={{ padding: '0 16px', height: '100%', display: 'flex', alignItems: 'center', borderRight: '1px solid #d1d5db', cursor: 'pointer', backgroundColor: activeView === 'sheet' ? '#ffffff' : 'transparent', fontWeight: activeView === 'sheet' ? '500' : 'normal', color: activeView === 'sheet' ? '#111827' : 'inherit' }}
+          >
+            📊 Sheet 1
+          </div>
+          <div 
+            className={`ds-nav-tab ${activeView === 'dashboard' ? 'active' : ''}`}
+            onClick={() => setActiveView('dashboard')}
+            style={{ padding: '0 16px', height: '100%', display: 'flex', alignItems: 'center', borderRight: '1px solid #d1d5db', cursor: 'pointer', backgroundColor: activeView === 'dashboard' ? '#ffffff' : 'transparent', fontWeight: activeView === 'dashboard' ? '500' : 'normal', color: activeView === 'dashboard' ? '#111827' : 'inherit' }}
+          >
+            📈 Dashboard 1
+          </div>
+          <div style={{ marginLeft: 'auto', paddingRight: '16px', display: 'flex', gap: '12px', fontSize: '14px' }}>
+            <span title="New Worksheet" style={{ cursor: 'pointer' }} onClick={() => setActiveView('sheet')}>➕</span>
+            <span title="New Dashboard" style={{ cursor: 'pointer' }} onClick={() => setActiveView('dashboard')}>⊞</span>
+            <span title="New Story" style={{ cursor: 'pointer' }}>📖</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

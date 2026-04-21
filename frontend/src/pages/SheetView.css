@@ -1,0 +1,380 @@
+.sheet-view {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background-color: #ffffff;
+  color: #333333;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* Top Menubar */
+.sv-top-menu {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.sv-menu-links {
+  display: flex;
+  gap: 16px;
+  padding: 4px 12px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.sv-menu-links span {
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.sv-menu-links span:hover { background-color: #f3f4f6; color: #111827; }
+
+.sv-toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 4px 12px;
+  border-top: 1px solid #f3f4f6;
+  align-items: center;
+}
+
+.tb-separator {
+  height: 16px;
+  border-left: 1px solid #d1d5db;
+  margin: 0 4px;
+}
+
+/* Main Layout */
+.sv-main-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Left Sidebar */
+.sv-sidebar {
+  width: 220px;
+  border-right: 1px solid #d1d5db;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.sv-tabs {
+  display: flex;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.sv-tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.sv-tab.active {
+  color: #111827;
+  border-bottom: 2px solid #2563eb;
+}
+
+.sv-data-pane {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sv-ds-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sv-search {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin-bottom: 16px;
+}
+
+.sv-search input {
+  border: none;
+  outline: none;
+  font-size: 12px;
+  width: 100%;
+}
+
+.sv-fields-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.sv-field-item {
+  font-size: 12px;
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: grab;
+}
+
+.sv-field-item:active {
+  cursor: grabbing;
+}
+
+.sv-type-icon {
+  font-size: 10px;
+  font-weight: 600;
+  width: 16px;
+}
+
+.text-icon { color: #3b82f6; }
+.num-icon { color: #10b981; }
+
+.dim-item { color: #1e3a8a; }
+.mes-item { color: #065f46; }
+
+/* Middle Config Panel */
+.sv-config-panel {
+  width: 200px;
+  border-right: 1px solid #d1d5db;
+  display: flex;
+  flex-direction: column;
+  background-color: #f9fafb;
+}
+
+.sv-config-box {
+  border-bottom: 1px solid #d1d5db;
+  display: flex;
+  flex-direction: column;
+}
+
+.sv-marks-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sv-box-header {
+  padding: 4px 12px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.sv-box-body.empty-box {
+  height: 60px;
+}
+
+.sv-marks-select {
+  margin: 12px;
+  padding: 4px;
+  font-size: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+
+.sv-marks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+}
+
+.sv-mark-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10px;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.sv-mark-icon {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: white;
+}
+
+.sv-marks-dropped {
+  padding: 12px;
+  flex: 1;
+  background: white;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Canvas Area */
+.sv-canvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+}
+
+.sv-axis-inputs {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #d1d5db;
+  background-color: #f9fafb;
+}
+
+.sv-axis-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  min-height: 40px;
+}
+.sv-axis-row:last-child { border-bottom: none; }
+
+.sv-axis-label {
+  width: 80px;
+  padding-left: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.sv-axis-dropzone {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  min-height: 40px;
+  border-left: 1px solid #e5e7eb;
+}
+
+.sv-pill {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.dim-pill {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.mes-pill {
+  background-color: #10b981;
+  color: white;
+}
+
+.mark-pill {
+  background-color: #6366f1;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.pill-close {
+  margin-left: 8px;
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.pill-close:hover { opacity: 1; }
+
+.sv-chart-display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.sv-chart-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 16px;
+  color: #374151;
+}
+
+.sv-chart-container {
+  flex: 1;
+  border: 1px solid transparent;
+}
+
+/* Right Sidebar (Show Me) */
+.sv-show-me {
+  width: 220px;
+  border-left: 1px solid #d1d5db;
+  background-color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+}
+
+.sv-show-me-header {
+  padding: 8px 12px;
+  border-bottom: 1px solid #d1d5db;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sv-show-me-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 12px;
+  flex: 1;
+  align-content: start;
+}
+
+.sv-show-me-item {
+  aspect-ratio: 1;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.sv-show-me-item:hover {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.sv-show-me-footer {
+  padding: 12px;
+  border-top: 1px solid #d1d5db;
+  font-size: 11px;
+  color: #6b7280;
+  background-color: #ffffff;
+}
+
+.sv-req.dimdim {
+  color: #3b82f6;
+  font-weight: 500;
+}
