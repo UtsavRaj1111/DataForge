@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Topbar from "../layout/Topbar";
 import Sidebar from "../layout/Sidebar";
 import UploadCard from "../components/Upload/UploadCard";
@@ -7,11 +7,13 @@ import ChartBuilder from "../components/Charts/ChartBuilder";
 import ChartGrid from "../components/Charts/ChartGrid";
 import DataPanel from "../components/DataPanel/DataPanel";
 import StoryView from "../components/StoryView";
+import DataSourceView from "./DataSourceView";
 import API from "../services/api";
 
 export default function DataWorkspace() {
   const [data, setData] = useState([]);
   const [datasetId, setDatasetId] = useState(null);
+  const [activeView, setActiveView] = useState("upload");
 
   // Sheets management
   const [sheets, setSheets] = useState([{ id: 1, name: "Sheet 1", charts: [] }]);
@@ -19,6 +21,12 @@ export default function DataWorkspace() {
   const [storyMode, setStoryMode] = useState(false);
 
   const activeSheet = sheets.find(s => s.id === activeSheetId);
+
+  useEffect(() => {
+    if (datasetId) {
+      setActiveView("datasource");
+    }
+  }, [datasetId]);
 
   const addChartToActiveSheet = (chart) => {
     setSheets(sheets.map(s => {
@@ -45,6 +53,10 @@ export default function DataWorkspace() {
   };
 
   const columns = data.length > 0 ? Object.keys(data[0]) : [];
+
+  if (activeView === "datasource") {
+    return <DataSourceView data={data} datasetId={datasetId} onGoToWorkspace={() => setActiveView("workspace")} />;
+  }
 
   return (
     <div className="app">
@@ -83,11 +95,9 @@ export default function DataWorkspace() {
                   </div>
                 )}
 
-                {!datasetId ? (
-                  <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <div style={{ width: "400px" }}>
-                      <UploadCard setData={setData} setDatasetId={setDatasetId} />
-                    </div>
+                {activeView === "upload" ? (
+                  <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", width: "100%" }}>
+                    <UploadCard setData={setData} setDatasetId={setDatasetId} />
                   </div>
                 ) : (
                   <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
@@ -124,4 +134,4 @@ export default function DataWorkspace() {
       </div>
     </div>
   );
-}
+}

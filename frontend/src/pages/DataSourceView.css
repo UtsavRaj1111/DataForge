@@ -1,0 +1,387 @@
+.datasource-view {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--panel-bg, #f1f5f9);
+  color: var(--text-main, #333);
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+/* Top Menubar */
+.ds-top-menu {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.ds-menu-links {
+  display: flex;
+  gap: 16px;
+  padding: 4px 12px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.ds-menu-links span {
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.ds-menu-links span:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.ds-toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 4px 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.tb-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+  color: #6b7280;
+  border-radius: 4px;
+}
+
+.tb-btn:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+/* Main Container */
+.ds-main-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Left Sidebar */
+.ds-sidebar {
+  width: 250px;
+  background-color: #f9fafb;
+  border-right: 1px solid #d1d5db;
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-sidebar-section {
+  padding: 16px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.ds-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.ds-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.ds-add-link {
+  font-size: 12px;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.ds-add-link:hover {
+  text-decoration: underline;
+}
+
+.ds-connection-item {
+  padding: 8px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  border-left: 3px solid #2563eb;
+}
+
+.ds-conn-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ds-conn-type {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.ds-sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ds-sheet-item {
+  font-size: 13px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-sheet-item:hover {
+  background-color: #e5e7eb;
+}
+
+.ds-sheet-item.new-item {
+  color: #6b7280;
+}
+
+/* Right Content Area */
+.ds-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Top Canvas */
+.ds-canvas-area {
+  height: 40%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #d1d5db;
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-canvas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.ds-canvas-title {
+  font-size: 18px;
+  color: #374151;
+}
+
+.ds-connection-options {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.ds-conn-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-filters-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-canvas-body {
+  flex: 1;
+  background-color: #f9fafb;
+  display: flex;
+  align-items: center;
+  padding: 24px;
+}
+
+.ds-table-block {
+  background-color: #bfdbfe;
+  border: 1px solid #60a5fa;
+  padding: 12px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1e3a8a;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  min-width: 150px;
+  text-align: center;
+}
+
+/* Bottom Data Sections */
+.ds-data-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.ds-metadata-pane {
+  width: 350px;
+  background-color: #ffffff;
+  border-right: 1px solid #d1d5db;
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-meta-header {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.ds-meta-header label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ds-name-input {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.ds-desc-text {
+  font-size: 12px;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.ds-meta-table-wrapper {
+  flex: 1;
+  overflow: auto;
+}
+
+.ds-meta-table, .ds-data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ds-meta-table th, .ds-data-table th {
+  position: sticky;
+  top: 0;
+  background-color: #f3f4f6;
+  font-size: 12px;
+  font-weight: 500;
+  color: #4b5563;
+  padding: 8px 12px;
+  border-bottom: 1px solid #d1d5db;
+  text-align: left;
+}
+
+.ds-meta-table td, .ds-data-table td {
+  padding: 8px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #374151;
+}
+
+.type-abc {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+.ds-dropdown-arrow {
+  font-size: 10px;
+  color: #9ca3af;
+  float: right;
+  margin-top: 2px;
+}
+
+/* Data Grid Pane */
+.ds-grid-pane {
+  flex: 1;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ds-grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid #d1d5db;
+  background-color: #f9fafb;
+}
+
+.ds-sheet-select {
+  padding: 4px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.ds-row-count {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.ds-data-table-wrapper {
+  flex: 1;
+  overflow: auto;
+}
+
+.th-type {
+  color: #3b82f6;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.th-name {
+  color: #111827;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Status Bar */
+.ds-status-bar {
+  height: 32px;
+  background-color: #f3f4f6;
+  border-top: 1px solid #d1d5db;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.ds-status-tab {
+  padding: 0 16px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid #d1d5db;
+  cursor: pointer;
+}
+
+.ds-status-tab.active {
+  background-color: #ffffff;
+  font-weight: 500;
+  color: #111827;
+}
+
+.ds-status-controls {
+  margin-left: auto;
+  padding-right: 16px;
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.ds-status-controls span {
+  cursor: pointer;
+}
